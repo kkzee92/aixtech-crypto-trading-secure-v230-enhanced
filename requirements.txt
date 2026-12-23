@@ -1,0 +1,10 @@
+# Minimal dependencies for educational / paper-trading components (v230)
+ccxt>=4.0.0          # Exchange connectivity (read-only recommended)
+pandas>=2.0.0
+numpy>=1.24.0
+python-dotenv>=1.0.0
+websockets>=12.0
+# Optional for advanced signals / security:
+# cryptography   # for local vault / Fernet examples
+# ta-lib
+# scikit-learn
