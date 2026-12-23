@@ -1,0 +1,35 @@
+name: CI Security & Quality Gates
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+          pip install pip-audit
+
+      - name: Dependency vulnerability audit
+        run: pip-audit -r requirements.txt || true  # non-blocking for educational demo
+
+      - name: Syntax / import check
+        run: |
+          PYTHONPATH=src python -m py_compile src/*.py
+          PYTHONPATH=src python -c "from signal_layer import SignalGenerator; from risk_gate import RiskGate; from security_utils import AuditLogger; print('Imports OK')"
+
+      - name: AI disclosure reminder
+        run: echo "This project may use AI-assisted development. Human review required for any production use. Educational / paper-trading only."
